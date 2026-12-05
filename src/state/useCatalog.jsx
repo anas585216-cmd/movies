@@ -14,10 +14,10 @@ export function useCatalog() {
       })
       .catch((requestError) => {
         if (active) {
+          const reason =
+            requestError instanceof Error ? ` (${requestError.message})` : "";
           setError(
-            requestError instanceof Error
-              ? requestError.message
-              : "Could not load the show catalog."
+            `Could not load the live catalog from TVMaze. Sample shows are still available.${reason}`
           );
         }
       });
