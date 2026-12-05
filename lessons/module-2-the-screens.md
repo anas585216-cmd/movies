@@ -1,34 +1,22 @@
-# Module 2. The finished screens
+# Module 1. Open the page
 
-These pictures are the page after the live list works. Match them. The lab does not name the file you should edit. You find the gap, then you write what was missing, what you added, and why in `WORK_LOG.md`.
+Marquee is a React app made of small files. Each file has one job. A function is a named piece of work. A component is a function that returns the markup for one part of the page.
 
-## Lesson 1. Name sort, ten shows
+## How the page starts
 
-One hundred shows are loaded. Ten are on this page. Name is selected, so the titles start at A. Each row has a poster, a short description, a year, genres, and a rating. The chips above the table count genres for the whole list.
+1. `index.html` is the empty page. It has one element, `div#root`, and it loads `src/main.jsx`.
+2. `src/main.jsx` finds that element and renders `App`.
+3. `src/App.jsx` is the function that assembles the page. It calls the other components and passes data into them.
 
-![Live table sorted by name](../assignment/expected-output/01-live-table.png)
+Run it with:
 
-## Lesson 2. The full record
+```bash
+npm install
+npm run dev
+```
 
-Clicking a title opens that show on the page. This shot is Arrow: the large poster, the year, the runtime, the status, the language, and the full description. Close returns to the table.
+The address is usually `http://localhost:5175`.
 
-![Full poster and description](../assignment/expected-output/02-full-record.png)
+## What you should see first
 
-## Lesson 3. The next page
-
-The buttons under the table move ten shows at a time. Page 2 of the name sort continues at Bones.
-
-![Page 2](../assignment/expected-output/03-page-two.png)
-
-## Lesson 4. Rating sort
-
-Rating puts the highest score first. Game of Thrones leads this page. The genre counts do not reset, because they describe all 100 shows, not only the ten on screen.
-
-![Sorted by rating](../assignment/expected-output/04-rating.png)
-
-## Also on the finished page
-
-- A failed request shows the red note. The page does not crash.
-- Add puts the new show at the top, with its poster and description.
-- Edit changes the title, rating, and description of one show and keeps its poster.
-- The API does not store adds or edits. They live in the list on the page.
+Three sample shows, with posters and descriptions. Under them, the live table is still waiting. That empty live table is the work.

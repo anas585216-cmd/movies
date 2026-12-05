@@ -160,8 +160,32 @@ td.rating { font-weight: 700; }
   font-size: 13px;
 }
 .primary { height: 44px; padding: 0 18px; font-weight: 700; }
-.text-button { background: transparent; color: var(--green); font-weight: 700; }
-.text-button:hover { text-decoration: underline; }
+.text-button {
+  height: 34px;
+  padding: 0 12px;
+  background: var(--green);
+  color: var(--green-ink);
+  font-weight: 700;
+}
+.text-button:hover,
+.primary:hover,
+.dialog .primary:hover {
+  background: #124734;
+  color: #ffffff;
+}
+.text-button:focus-visible,
+.primary:focus-visible,
+.dialog button:focus-visible,
+.panel button:focus-visible {
+  outline: 3px solid rgba(27, 94, 69, 0.28);
+  outline-offset: 3px;
+}
+.text-button:active,
+.primary:active,
+.dialog .primary:active {
+  background: #0d3627;
+  transform: translateY(1px);
+}
 
 .panel { display: grid; gap: 12px; max-width: 440px; }
 label { display: grid; gap: 6px; font-size: 13px; font-weight: 700; }

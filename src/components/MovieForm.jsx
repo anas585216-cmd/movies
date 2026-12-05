@@ -19,8 +19,34 @@ export function MovieForm({ setMovies, setError }) {
 
   function addMovie(event) {
     event.preventDefault();
-    void setMovies;
-    void setError;
+    const rating =
+      draft.rating.trim() === "" ? "—" : Number(draft.rating);
+
+    if (typeof rating === "number" && Number.isNaN(rating)) {
+      setError("Rating must be a number.");
+      return;
+    }
+
+    const movie = {
+      id: `local-${Date.now()}`,
+      title: draft.title.trim(),
+      year: draft.year.trim() || "—",
+      genres: draft.genres
+        .split(",")
+        .map((genre) => genre.trim())
+        .filter(Boolean),
+      rating,
+      image: draft.image.trim(),
+      imageLarge: draft.image.trim(),
+      summary: draft.summary.trim(),
+      runtime: "Runtime unknown",
+      status: "Added locally",
+      language: "Unknown",
+    };
+
+    setMovies((current) => (Array.isArray(current) ? [...current, movie] : [movie]));
+    setError("");
+    setDraft(EMPTY);
   }
 
   return (

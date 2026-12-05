@@ -21,8 +21,30 @@ export function EditDialog({ movie, onClose, setMovies, setError }) {
 
   function saveMovie(event) {
     event.preventDefault();
-    void setMovies;
-    void setError;
+    const rating =
+      draft.rating.trim() === "" ? "—" : Number(draft.rating);
+
+    if (typeof rating === "number" && Number.isNaN(rating)) {
+      setError("Rating must be a number.");
+      return;
+    }
+
+    setMovies((current) =>
+      Array.isArray(current)
+        ? current.map((item) =>
+            item.id === movie.id
+              ? {
+                  ...item,
+                  title: draft.title.trim(),
+                  rating,
+                  summary: draft.summary.trim(),
+                }
+              : item
+          )
+        : current
+    );
+    setError("");
+    onClose();
   }
 
   return (
